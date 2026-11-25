@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2016,SC1091
+# shellcheck disable=SC1091,SC2016,SC2164
 
-export test_description="pass-tomb installation."
+export test_description="pass tomb: install"
 cd tests
 source ./commons
 

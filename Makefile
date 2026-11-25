@@ -45,7 +45,7 @@ $(T):
 	@$@ $(PASS_TEST_OPTS)
 
 lint:
-	shellcheck --shell=bash  ${EXT}.bash open.bash close.bash tests/commons tests/results
+	shellcheck --shell=bash ${EXT}.bash open.bash close.bash timer.bash tests/commons tests/results tests/*.sh
 
 docs:
 	@pandoc -t man -s -o share/man/man1/pass-${EXT}.1 share/man/man1/pass-${EXT}.md

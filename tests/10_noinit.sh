@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2016,SC1091
+# shellcheck disable=SC1091,SC2016,SC2164
 
-export test_description="pass-tomb without store initialisation."
+export test_description="pass tomb: noinit"
 cd tests
 source ./commons
 
