@@ -69,6 +69,22 @@ install: install-share
     @install -Dm0644 pass-close@.service "{{ destdir }}/{{ libdir }}/systemd/system/pass-close@.service"
     @echo "{{ pkgname }} is installed successfully"
 
+# Uninstall pass-tomb
+[group('install')]
+uninstall:
+    @rm -vrf \
+    	"{{ destdir }}/{{ extdir }}/{{ ext }}.bash" \
+    	"{{ destdir }}/{{ extdir }}/open.bash" \
+    	"{{ destdir }}/{{ extdir }}/close.bash" \
+    	"{{ destdir }}/{{ extdir }}/timer.bash" \
+    	"{{ destdir }}/{{ libdir }}/systemd/system/pass-close@.service" \
+    	"{{ destdir }}/{{ mandir }}/man1/{{ pkgname }}.1" \
+    	"{{ destdir }}/{{ bashcompdir }}/{{ pkgname }}" \
+    	"{{ destdir }}/{{ zshcompdir }}/_{{ pkgname }}" \
+    	"{{ destdir }}/{{ zshcompdir }}/_pass-open" \
+    	"{{ destdir }}/{{ zshcompdir }}/_pass-close" \
+    	"{{ destdir }}/{{ zshcompdir }}/_pass-timer"
+
 # Build the package on Debian, the same package works on Ubuntu
 [group('packages')]
 build-dpkg: _ensure_pkgdest

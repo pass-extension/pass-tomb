@@ -7,7 +7,7 @@ source ./commons
 
 if test_have_prereq GITHUB_ACTIONS; then
 	test_expect_success 'Testing install.' '
-        sudo just --directory=$PROJECT_HOME install
+        sudo just --justfile=$PROJECT_HOME/Justfile install
         '
 
 	export PASSWORD_STORE_ENABLE_EXTENSIONS=''
@@ -19,7 +19,7 @@ if test_have_prereq GITHUB_ACTIONS; then
         '
 
 	test_expect_success 'Testing uninstall.' '
-        sudo just --directory=$PROJECT_HOME uninstall
+        sudo just --justfile=$PROJECT_HOME/Justfile uninstall
         '
 fi
 
