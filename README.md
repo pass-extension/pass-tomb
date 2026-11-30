@@ -2,8 +2,7 @@
 
 # pass tomb
 
-[![][workflow]][action] [![][gitlab]][gitlab-link] [![][coverage]][coverage-link] [![][quality]][quality-link] [![
-][release]][release-link]
+[![][workflow]][action] [![][gitlab]][gitlab-link] [![][coverage]][coverage-link] [![][release]][release-link]
 
 **A [pass] extension that helps you keep the whole tree of passwords encrypted inside a [Tomb].**
 
@@ -194,14 +193,14 @@ nix-env -iA nixos.passExtensions.pass-tomb
 
 **From git**
 ```sh
-git clone https://github.com/roddhjav/pass-tomb/
+git clone https://github.com/pass-extension/pass-tomb/
 cd pass-tomb
 sudo make install
 ```
 
 **Stable version**
 ```sh
-wget https://github.com/roddhjav/pass-tomb/releases/download/v1.3/pass-tomb-1.3.tar.gz
+wget https://github.com/pass-extension/pass-tomb/releases/download/v1.3/pass-tomb-1.3.tar.gz
 tar xzf pass-tomb-1.3.tar.gz
 cd pass-tomb-1.3
 sudo make install
@@ -209,7 +208,7 @@ sudo make install
 
 [Releases][releases] and commits are signed using [`06A26D531D56C42D66805049C5469996F0DF68EC`][keys]. You should check the key's fingerprint and verify the signature:
 ```sh
-wget https://github.com/roddhjav/pass-tomb/releases/download/v1.3/pass-tomb-1.3.tar.gz.asc
+wget https://github.com/pass-extension/pass-tomb/releases/download/v1.3/pass-tomb-1.3.tar.gz.asc
 gpg --recv-keys 06A26D531D56C42D66805049C5469996F0DF68EC
 gpg --verify pass-tomb-1.3.tar.gz.asc
 ```
@@ -218,17 +217,15 @@ gpg --verify pass-tomb-1.3.tar.gz.asc
 
 Feedback, contributors, pull requests are all very welcome.
 
-[github-link]: https://github.com/roddhjav/pass-tomb
-[workflow]: https://img.shields.io/endpoint.svg?url=https%3A%2F%2Factions-badge.atrox.dev%2Froddhjav%2Fpass-tomb%2Fbadge%3Fref%3Dmaster&style=flat-square
-[action]: https://actions-badge.atrox.dev/roddhjav/pass-tomb/goto?ref=master
-[gitlab]: https://gitlab.com/roddhjav/pass-tomb/badges/master/pipeline.svg?style=flat-square
-[gitlab-link]: https://gitlab.com/roddhjav/pass-tomb/pipelines
-[coverage]: https://img.shields.io/coveralls/roddhjav/pass-tomb/master.svg?style=flat-square
-[coverage-link]: https://coveralls.io/github/roddhjav/pass-tomb
-[quality]: https://img.shields.io/codacy/grade/1c58ea63487a4b82874b05220d500c60/master.svg?style=flat-square
-[quality-link]: https://www.codacy.com/app/roddhjav/pass-tomb
-[release]: https://img.shields.io/github/release/roddhjav/pass-tomb.svg?maxAge=600&style=flat-square
-[release-link]: https://github.com/roddhjav/pass-tomb/releases/latest
+[github-link]: https://github.com/pass-extension/pass-tomb
+[workflow]: https://img.shields.io/endpoint.svg?url=https%3A%2F%2Factions-badge.atrox.dev%2Fpass-extension%2Fpass-tomb%2Fbadge%3Fref%3Dmain&style=flat-square
+[action]: https://actions-badge.atrox.dev/pass-extension/pass-tomb/goto?ref=main
+[gitlab]: https://gitlab.com/pass-extension/pass-tomb/badges/main/pipeline.svg?style=flat-square
+[gitlab-link]: https://gitlab.com/pass-extension/pass-tomb/pipelines
+[coverage]: https://gitlab.com/pass-extension/pass-tomb/badges/main/coverage.svg?style=flat-square
+[coverage-link]: https://pass-extension.gitlab.io/pass-tomb/
+[release]: https://img.shields.io/github/release/pass-extension/pass-tomb.svg?maxAge=600&style=flat-square
+[release-link]: https://github.com/pass-extension/pass-tomb/releases/latest
 [repology-link]: https://repology.org/project/pass-tomb/versions
 
 [pass]: https://www.passwordstore.org/
@@ -237,5 +234,5 @@ Feedback, contributors, pull requests are all very welcome.
 [pujol.io-tomb]: https://pujol.io/blog/tomb-with-gpg-keys/
 [keys]: https://pujol.io/keys
 [aur]: https://aur.archlinux.org/packages/pass-tomb
-[releases]: https://github.com/roddhjav/pass-tomb/releases
+[releases]: https://github.com/pass-extension/pass-tomb/releases
 [keybase]: https://keybase.io/roddhjav
