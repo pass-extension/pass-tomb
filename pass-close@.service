@@ -1,6 +1,6 @@
 [Unit]
 Description=pass-close %i
-Documentation=https://github.com/roddhjav/pass-tomb
+Documentation=https://github.com/pass-extension/pass-tomb
 
 [Service]
 Type=oneshot

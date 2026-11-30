@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
-# pass extensions - Password Store Extensions (https://www.pass-extension.org)
+# pass extensions - Password Store Extensions (https://pass-extension.org)
 # Copyright (C) 2017-2026 Alexandre PUJOL <alexandre@pujol.io>.
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# This file should be sourced by all test-scripts
+# This file should be sourced by all test-scripts. It is the same in all the
+# pass extensions, extension specific setup goes in ./extension.
 #
 # This scripts sets the following:
 #   $PASS	Full path to password-store script to test
 #   $GPG	Name of gpg executable
-#   $KEY{1..5}	GPG key ids of testing keys
+#   $KEY{1..4}	GPG key ids of testing keys
 #   $TESTS_HOME	This folder
+#   $PROJECT_HOME	The extension folder
+#   $KCOV_CMD	kcov command line, empty when $COVERAGE is not true
 #   _pass	Run pass, under kcov when $COVERAGE is true
+#   _pass_git_init	Initialise git in the current password store
 #
 
 # shellcheck disable=SC1091,SC2016,SC2034
@@ -25,19 +29,20 @@ PASS="$(command -v pass)"
 GPG="$(command -v gpg)"
 [[ -e "$PASS" ]] || _die "Could not find pass command"
 [[ -e "$GPG" ]] || _die "Could not find gpg command"
+
+KCOV_CMD=()
 if [[ "$COVERAGE" == true ]]; then
 	KCOV="$(command -v kcov)"
 	[[ -e "$KCOV" ]] || _die "Could not find kcov command"
 	mkdir -p "$TMP"
-	_pass() {
-		"$KCOV" --bash-dont-parse-binary-dir \
-			--exclude-line="esac done,clip${KCOV_EXCLUDE_LINES:+,$KCOV_EXCLUDE_LINES}" \
-			--include-path="$PROJECT_HOME" --exclude-path="$TESTS_HOME" \
-			"$TMP/$(basename "$0")" "$PASS" "${@}"
-	}
-else
-	_pass() { "$PASS" "${@}"; }
+	KCOV_CMD=(
+		"$KCOV" --bash-dont-parse-binary-dir
+		--exclude-line='esac done,done <,clip,_die "Unable to initialise the password store."'
+		--include-path="$PROJECT_HOME" --exclude-path="$TESTS_HOME"
+		"$TMP/$(basename "$0")"
+	)
 fi
+_pass() { "${KCOV_CMD[@]}" "$PASS" "${@}"; }
 
 # sharness config
 export SHARNESS_TEST_DIRECTORY="$TESTS_HOME"
@@ -64,6 +69,7 @@ unset EDITOR
 
 export PASSWORD_STORE_ENABLE_EXTENSIONS=true
 export PASSWORD_STORE_EXTENSIONS_DIR="$PROJECT_HOME"
+export PATH="$TESTS_HOME:$PATH"
 
 # GnuPG config
 unset GPG_AGENT_INFO
@@ -77,39 +83,15 @@ export KEY_PUBLIC="6E2AA5413833357EF9CA5F16D1F2750C5B995BE4"
 export KEY_INVALID="8BEB79760D3D8748267E27F5416BFF9987DB13AF"
 chmod 700 "$GNUPGHOME"
 
+# Git config: ignore the user and system git config (signing, hooks...)
+export GIT_CONFIG_GLOBAL=/dev/null
+export GIT_CONFIG_NOSYSTEM=1
+
+_pass_git_init() {
+	_pass git init &&
+		_pass git config user.email "Pass-Automated-Testing-Suite@zx2c4.com" &&
+		_pass git config user.name "Pass Automated Testing Suite"
+}
+
 # Extension specific
-
-TOMB="$(command -v tomb)"
-[[ -e "$TOMB" ]] || _die "Could not find tomb command"
-KCOV_EXCLUDE_LINES='done <,_warning "$ret",_die "Unable to initialise the password store."'
-
-# Check for auxiliary programs
-[[ -z "$TRAVIS_JOB_ID" ]] || test_set_prereq TRAVIS
-command -v systemd-run > /dev/null && test_set_prereq SYSTEMD
-
-unset PASSWORD_STORE_TOMB_FILE
-unset PASSWORD_STORE_TOMB_KEY
-export PASSWORD_STORE_TOMB="$TOMB"
-
-# Disable swap for the test duration
-sudo swapoff -a
-
-_pass_populate() {
-	local path=""
-	[[ -z "$1" ]] || path="$1/"
-	pass generate --force "${path}Tests/user1"
-	pass generate --force "${path}Tests/user2"
-}
-
-test_cleanup() {
-	"$TOMB" slam all &> /dev/null
-	sudo rm -rf "$TMP"
-	mkdir -p "$TMP"
-}
-
-test_export() {
-	export testname="$1"
-	export PASSWORD_STORE_DIR="$TMP/${testname}-store"
-	export PASSWORD_STORE_TOMB_FILE="$TMP/${testname}.tomb"
-	export PASSWORD_STORE_TOMB_KEY="$TMP/${testname}.key"
-}
+[[ ! -f "$TESTS_HOME/extension" ]] || source "$TESTS_HOME/extension"

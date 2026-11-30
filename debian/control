@@ -4,9 +4,9 @@ Priority: optional
 Maintainer: Alexandre Pujol <alexandre@pujol.io>
 Build-Depends:
  debhelper-compat (= 12),
-Homepage: https://github.com/roddhjav/pass-tomb
-Vcs-Browser: https://github.com/roddhjav/pass-tomb
-Vcs-Git: https://github.com/roddhjav/pass-tomb.git
+Homepage: https://github.com/pass-extension/pass-tomb
+Vcs-Browser: https://github.com/pass-extension/pass-tomb
+Vcs-Git: https://github.com/pass-extension/pass-tomb.git
 Standards-Version: 4.6.0.1
 Rules-Requires-Root: no
 
