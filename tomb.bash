@@ -17,12 +17,12 @@ readonly EXTENSION_VERSION="1.3"
 readonly green='\e[0;32m' yellow='\e[0;33m' magenta='\e[0;35m'
 readonly Bred='\e[1;31m' Bgreen='\e[1;32m' Byellow='\e[1;33m'
 readonly Bmagenta='\e[1;35m' Bold='\e[1m' reset='\e[0m'
-_message() { [ "$QUIET" = 0 ] && printf '  %b.%b  %s\n' "$Bold" "$reset" "$*" >&2; }
-_warning() { [ "$QUIET" = 0 ] && printf '  %bw%b  %b%s%b\n' "$Byellow" "$reset" "$yellow" "$*" "$reset" >&2; }
-_success() { [ "$QUIET" = 0 ] && printf ' %b(*)%b %b%s%b\n' "$Bgreen" "$reset" "$green" "$*" "$reset" >&2; }
+_message() { [ "$QUIET" = 0 ] && printf '  %b⋅%b  %s\n' "$Bold" "$reset" "$*" >&2; }
+_warning() { [ "$QUIET" = 0 ] && printf '  %b‼%b  %b%s%b\n' "$Byellow" "$reset" "$yellow" "$*" "$reset" >&2; }
+_success() { [ "$QUIET" = 0 ] && printf ' %b ✓ %b %b%s%b\n' "$Bgreen" "$reset" "$green" "$*" "$reset" >&2; }
 _verbose() { [ "$VERBOSE" = 0 ] || printf '  %b.%b  %bpass%b %s\n' "$Bmagenta" "$reset" "$magenta" "$reset" "$*" >&2; }
-_verbose_tomb() { [ "$VERBOSE" = 0 ] || printf '  %b.%b  %s\n' "$Bmagenta" "$reset" "$*" >&2; }
-_error() { printf ' %b[x]%b %bError:%b %s\n' "$Bred" "$reset" "$Bold" "$reset" "$*" >&2; }
+_verbose_tomb() { [ "$VERBOSE" = 0 ] || printf '  %b⋅%b  %s\n' "$Bmagenta" "$reset" "$*" >&2; }
+_error() { printf ' %b ✗ %b %bError:%b %s\n' "$Bred" "$reset" "$Bold" "$reset" "$*" >&2; }
 _die() { _error "$*" && exit 1; }
 _in() { [[ $1 =~ (^|[[:space:]])$2($|[[:space:]]) ]] && return 0 || return 1; }
 
