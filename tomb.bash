@@ -5,12 +5,11 @@
 
 set -e -o pipefail
 
-TOMB="${PASSWORD_STORE_TOMB:-tomb}"
-TOMB_FILE="${PASSWORD_STORE_TOMB_FILE:-$HOME/.password.tomb}"
-TOMB_KEY="${PASSWORD_STORE_TOMB_KEY:-$HOME/.password.tomb.key}"
-TOMB_SIZE="${PASSWORD_STORE_TOMB_SIZE:-30}"
-
-readonly VERSION="1.3"
+readonly TOMB="${PASSWORD_STORE_TOMB:-tomb}"
+readonly TOMB_FILE="${PASSWORD_STORE_TOMB_FILE:-$HOME/.password.tomb}"
+readonly TOMB_KEY="${PASSWORD_STORE_TOMB_KEY:-$HOME/.password.tomb.key}"
+readonly TOMB_SIZE="${PASSWORD_STORE_TOMB_SIZE:-30}"
+readonly EXTENSION_VERSION="1.3"
 
 #
 # Common colors and functions
@@ -139,8 +138,7 @@ _set_ownership() {
 
 cmd_tomb_version() {
 	cat <<-_EOF
-		$PROGRAM tomb $VERSION - A pass extension that helps to keep the whole tree of
-		                password encrypted inside a tomb.
+		$PROGRAM $COMMAND $EXTENSION_VERSION - Keep the whole tree of password encrypted inside a tomb.
 	_EOF
 }
 
@@ -149,7 +147,7 @@ cmd_tomb_usage() {
 	echo
 	cat <<-_EOF
 		Usage:
-		    $PROGRAM tomb [-n] [-T time] [-f] [-p subfolder] [-s size] gpg-id...
+		    $PROGRAM $COMMAND [-n] [-T time] [-f] [-p subfolder] [-s size] gpg-id...
 		        Create and initialise a new password tomb
 		        Use gpg-id for encryption of both tomb and passwords
 
@@ -349,8 +347,8 @@ NOINIT=0
 TIMER=""
 
 # Getopt options
-small_arg="vdhVp:t:k:s:qnT:f"
-long_arg="verbose,debug,help,version,path:,tomb:,key:,size:,unsafe,quiet,no-init,timer:,force"
+readonly small_arg="vdhVp:t:k:s:qnT:f"
+readonly long_arg="verbose,debug,help,version,path:,tomb:,key:,size:,unsafe,quiet,no-init,timer:,force"
 opts="$($GETOPT -o $small_arg -l $long_arg -n "$PROGRAM $COMMAND" -- "$@")"
 err=$?
 eval set -- "$opts"
